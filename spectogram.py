@@ -6,7 +6,7 @@ from pathlib import Path
 import scipy.stats
 
 # Variables
-audio = "808 Bass Am Bits.wav"
+audio = "TapeStutter.mp3"
 resolution = 14
 
 # Load audio
@@ -29,6 +29,7 @@ prior_lognorm = scipy.stats.lognorm(loc=np.log(120), scale=120, s=1)
 dtempo_lognorm = librosa.feature.tempo(onset_envelope=onset_env, sr=sr,
                                        aggregate=None,
                                        prior=prior_lognorm)
+# Average of tempo measurements
 avg = 0
 samples = len(dtempo_lognorm)
 for i in range(samples):
