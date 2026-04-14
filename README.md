@@ -2,6 +2,8 @@
 
 Simple audio spectrogram image generator.
 
+<img width="1125" height="533" alt="image" src="https://github.com/user-attachments/assets/c76e520d-3387-48ae-a9a1-0ad288fa8f39" />
+
 ## Install
 
 ```bash
