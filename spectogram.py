@@ -7,7 +7,7 @@ import scipy.stats
 
 # Variables
 audio = "TapeStutter.mp3"
-resolution = 14
+resolution = 11
 
 # Load audio
 y, sr = librosa.load(Path(__file__).with_name(audio), sr=None)
@@ -33,7 +33,7 @@ dtempo_lognorm = librosa.feature.tempo(onset_envelope=onset_env, sr=sr,
 avg = 0
 samples = len(dtempo_lognorm)
 for i in range(samples):
-    avg =+ i
+    avg += i
 avg = avg / samples
 
 # Plotttt the Spectrogram
@@ -51,6 +51,13 @@ xticks = np.arange(0, duration + 1e-9, 0.1)
 plt.xticks(xticks, [f"{t:.1f}s" for t in xticks])
 
 plt.ylim(20, 20000)
+yticks = [20, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 20000]
+ytick_labels = [
+    f"{int(v/1000)}k" if v >= 1000 and v % 1000 == 0 else (f"{v/1000:.1f}k" if v >= 1000 else str(v))
+    for v in yticks
+]
+plt.yticks(yticks, ytick_labels)
+plt.grid(axis="y", which="both", color="white", alpha=0.25, linewidth=0.6)
 
 plt.colorbar(format="%+2.0f dB")
 plt.title(f"Freq: {audio}\nTempo: {int(avg)}")
